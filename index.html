@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CIBIL Fix Tool</title>
+<meta name="claude:search" content="Teen hisson ka CIBIL score tool: abhi ka haal, 10 cheezein tick karke score meter par turant asar, aur play dabakar 24 mahine ka safar jisme score mahine-dar-mahine chadhta hai. Har step ke saath RBI, CIBIL aur bank blogs ke source. Hinglish credit score improvement calculator, green aur pink design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0b0b,#eef7f2);--mut:light-dark(#5a5a5a,#9fb8ab);--g:#00a86b;--gd:light-dark(#00875a,#3ad79a);--p:light-dark(#ffd6e0,#3a1d26);--pk:light-dark(#d1184a,#ff8fab);--line:light-dark(#111,#2c4a3b);--card:light-dark(#f2f9f5,#0a2418);--amb:light-dark(#b86a00,#ffb547)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+input,select,button{font:inherit;font-size:16px;color:inherit}
+input,select{background:var(--bg);border:2px solid var(--line);border-radius:6px;padding:8px 10px;min-height:44px;width:100%}
+button{min-height:44px;border:2px solid var(--line);border-radius:999px;background:var(--bg);padding:8px 16px;font-weight:700;cursor:pointer}
+button.pri{background:var(--g);color:#fff;border-color:var(--g)}
+input[type=range]{padding:0;border:0;accent-color:var(--g);min-height:36px}
+input[type=checkbox]{width:26px;height:26px;min-height:26px;accent-color:var(--g);margin:0;flex:none}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.scroll{overflow-x:auto}
+.wrap{max-width:900px;margin:auto;padding:0 16px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;font-size:18px;flex:none}
+.sh{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.sh h2{font-size:clamp(24px,5vw,32px)}
+.note{font-size:13px;color:var(--mut);margin:6px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--g);color:#fff;padding:18px 0 16px}
+header h1{font-size:clamp(32px,7vw,48px)}
+header p{margin:4px 0 0;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{background:#fff;color:#04140d;border-color:#fff;font-size:14px;min-height:40px;padding:6px 14px}
+.chips button.sel{background:#04140d;color:#fff;border-color:#04140d}
+</style>
+<header><div class="wrap">
+<h1>CIBIL Fix Tool</h1>
+<p>Abhi ka haal → 10 cheezein theek karo → 24 mahine mein kya hoga</p>
+<p class="smp" id="smpnote" style="font-size:13px;opacity:.9"></p>
+<div class="chips" id="samples"><button type="button" data-s="3" class="sel">Sample: 600, saari problems</button><button type="button" data-s="2">Sample: default wala case</button><button type="button" data-s="1">Sample: card zyada use</button><button type="button" data-s="0">Apni report bharo</button></div>
+</div></header>
+
+<!-- 1. ABHI KA HAAL -->
+<style>
+.s1{padding:22px 0;border-bottom:2px solid var(--line)}
+.now{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:16px}
+.now .sc{font-size:clamp(52px,14vw,72px);font-weight:800;line-height:.95}
+.now small{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.vd{display:inline-block;font-weight:800;border-radius:4px;padding:3px 10px;background:var(--p);color:#0b0b0b;font-size:15px;margin-top:6px}
+.vd.ok{background:var(--g);color:#fff}.vd.no{background:#0b0b0b;color:#fff}
+:root[data-theme=dark] .vd.no{background:#eef7f2;color:#04140d}
+.fac{display:grid;gap:10px;margin-top:14px}
+.fr .t{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:15px}
+.fr .t span:last-child{color:var(--mut);font-weight:400;font-size:13px}
+.bar{height:12px;border-radius:6px;background:var(--p);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;border-radius:6px;transition:width .4s}
+details.f{margin-top:14px;border:2px solid var(--line);border-radius:10px}
+details.f>summary{padding:12px 14px;font-weight:800;cursor:pointer}
+.inb{padding:0 14px 14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+label.fl{display:block;font-size:14px;font-weight:600}
+label.fl input,label.fl select{margin-top:4px;font-weight:400}
+.crow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 44px;gap:6px;align-items:center;margin-top:6px}
+.crow.hd{font-size:12px;color:var(--mut);font-weight:600}
+.crow button{padding:0;border-radius:6px}
+h3.st{font-size:16px;margin:14px 0 6px}
+.chk{display:flex;gap:10px;align-items:center;margin-top:12px}
+</style>
+<section class="s1"><div class="wrap">
+<div class="sh"><span class="num">1</span><h2>Abhi ka haal</h2></div>
+<div class="now"><div><small>CIBIL score</small><div class="sc" id="sc0"></div></div><div><b id="sum0" style="font-size:17px"></b><br><span class="vd" id="v0"></span></div></div>
+<div class="fac" id="fac0"></div>
+<details class="f" id="det"><summary>Report ke numbers badlo</summary><div class="inb">
+<div class="grid2">
+<label class="fl">Abhi ka CIBIL score<input id="score" type="number" min="300" max="900" inputmode="numeric" placeholder="jaise 650"></label>
+<label class="fl">Sabse purana account<select id="age"><option value="0">1 saal se kam</option><option value="1">1–3 saal</option><option value="2">3–5 saal</option><option value="3">5 saal se zyada</option></select></label>
+</div>
+<h3 class="st">Credit cards</h3><div id="cards"></div>
+<button id="add" type="button" style="margin-top:8px">+ Card jodo</button>
+<h3 class="st">Loans</h3>
+<div class="grid2">
+<label class="fl">Abhi default / overdue loans<input id="def" type="number" min="0" inputmode="numeric"></label>
+<label class="fl">Settled / written-off<input id="settled" type="number" min="0" inputmode="numeric"></label>
+<label class="fl">Poore bhar ke band kiye<input id="closed" type="number" min="0" inputmode="numeric"></label>
+<label class="fl">Chalu chhote app loans (₹50k se kam)<input id="small" type="number" min="0" inputmode="numeric"></label>
+<label class="fl">₹0 balance par bhi open<input id="zero" type="number" min="0" inputmode="numeric"></label>
+</div>
+<h3 class="st">Pichle 12 mahine</h3>
+<div class="grid2">
+<label class="fl">Kitne mahine late payment<input id="late" type="number" min="0" inputmode="numeric"></label>
+<label class="fl">Sabse zyada kitne din late<select id="dpd"><option value="0">Kabhi nahi</option><option value="1">1–30 din</option><option value="2">31–90 din</option><option value="3">90+ din</option></select></label>
+<label class="fl">Enquiries (pichle 6 mahine)<input id="enq" type="number" min="0" inputmode="numeric"></label>
+</div>
+<label class="chk"><input id="err" type="checkbox"> Report mein galti hai</label>
+</div></details>
+</div></section>
+
+<!-- 2. 10 CHEEZEIN -->
+<style>
+.s2{padding:22px 0;background:var(--card);border-bottom:2px solid var(--line)}
+.meter{position:sticky;top:0;z-index:2;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:12px;align-items:center}
+#gauge{width:100%;display:block}
+#needle,#ghost{transition:transform .5s cubic-bezier(.2,.9,.25,1.15);transform-box:view-box;transform-origin:150px 155px}
+.meter .big{font-size:clamp(30px,8vw,44px);font-weight:800;line-height:1}
+.meter small{font-size:13px;color:var(--mut);display:block}
+.list{display:grid;gap:8px;margin-top:12px}
+.it{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:4px 12px;align-items:start;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;transition:background .2s,border-color .2s}
+.it.on{border-color:var(--g);background:light-dark(#e3f7ee,#0d3322)}
+.it.na{opacity:.45;cursor:default}
+.it .t{font-weight:800;font-size:16px;line-height:1.25}
+.it .p{font-weight:800;white-space:nowrap;color:var(--gd)}
+.it .d{grid-column:2/4;font-size:13px;color:var(--mut)}
+.it .d a{color:var(--gd);font-weight:600}
+.it .x{grid-column:2/4;font-size:14px;font-weight:600}
+.row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+</style>
+<section class="s2"><div class="wrap">
+<div class="sh"><span class="num">2</span><h2>Yadi ye 10 cheezein theek karo</h2></div>
+<div class="meter">
+<svg id="gauge" viewBox="0 0 300 165" role="img" aria-label="Score meter 300 se 900"><g id="arcs"></g>
+<g id="ghost"><line x1="150" y1="155" x2="150" y2="52" stroke="var(--mut)" stroke-width="5" stroke-linecap="round" stroke-dasharray="6 5"/></g>
+<g id="needle"><line x1="150" y1="155" x2="150" y2="42" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/><circle cx="150" cy="155" r="11" fill="var(--ink)"/></g></svg>
+<div><small>Score ho sakta hai</small><div class="big" id="sc1"></div><small id="dl1"></small><span class="vd" id="v1"></span></div>
+</div>
+<div class="list" id="list"></div>
+<div class="row2"><button class="pri" id="all" type="button">Sab 10 tick karo</button><button id="none" type="button">Sab hatao</button></div>
+<p class="note">Ye "poora asar aane ke baad" ka score hai. Default ya settled ka record report mein kai saal rehta hai, isliye aise case mein upar ki range 780 par rok di hai. Kitne mahine lagenge, wo neeche hisse 3 mein dekho.</p>
+</div></section>
+
+<!-- 3. 24 MAHINE -->
+<style>
+.s3{padding:22px 0}
+.big3{display:flex;align-items:end;gap:14px;flex-wrap:wrap}
+.big3 .m{font-size:15px;font-weight:800;color:var(--mut)}
+.big3 .v{font-size:clamp(48px,13vw,72px);font-weight:800;line-height:.95}
+#play{font-size:18px;padding:12px 22px;margin-top:12px}
+#chart{width:100%;display:block;margin-top:14px;border:2px solid var(--line);border-radius:10px;background:var(--card)}
+.tl{display:grid;gap:6px;margin-top:14px}
+.tl div{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;padding:8px 10px;border-radius:8px;border:2px solid var(--line);font-size:15px;transition:background .3s}
+.tl b{font-weight:800}
+.tl .on{background:var(--g);border-color:var(--g);color:#fff}
+.fin{margin-top:14px;border-radius:10px;padding:16px;background:#04140d;color:#fff}
+.fin h3{font-size:20px}
+.fin .r{font-size:clamp(32px,8vw,46px);font-weight:800;line-height:1.05;margin:4px 0}
+.fin.pop{animation:pop .6s}
+@keyframes pop{0%{transform:scale(.95)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+</style>
+<section class="s3"><div class="wrap">
+<div class="sh"><span class="num">3</span><h2>24 mahine: sab kuch karo toh</h2></div>
+<div class="big3"><div><div class="m" id="m3">AAJ</div><div class="v" id="sc3"></div></div><span class="vd" id="v3" style="margin-bottom:8px"></span></div>
+<button class="pri" id="play" type="button">▶ 24 mahine chalao</button>
+<svg id="chart" viewBox="0 0 320 160" role="img" aria-label="24 mahine ka score graph"></svg>
+<div class="tl" id="tl"></div>
+<div class="fin" id="fin"></div>
+</div></section>
+
+<!-- SOURCES -->
+<style>
+.s4{padding:22px 0 28px;border-top:2px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--mut)}
+td a{color:var(--gd);font-weight:600}
+footer{background:var(--p);color:#0b0b0b;padding:16px 0;font-size:14px}
+footer p{margin:0 0 6px}
+</style>
+<section class="s4"><div class="wrap">
+<h2 style="font-size:clamp(24px,5vw,30px)">Sources</h2>
+<p class="note">RBI = pakka rule · cibil.com = bureau khud · bank blogs aur audit experience = andaza</p>
+<div class="scroll" style="margin-top:10px"><table><thead><tr><th>Baat</th><th>Source kya kehta hai</th><th>Source</th></tr></thead><tbody id="srcs"></tbody></table></div>
+</div></section>
+<footer><div class="wrap">
+<p><b>Dhyan do:</b> CIBIL ka formula private hai. Har points range andaza hai, guarantee nahi. Purani late entries "closed" ke baad bhi report mein rehti hain.</p>
+<p>Ye financial advice nahi hai. Default loan bilkul nahi bhar sakte toh settlement default chhodne se behtar hai, lekin pehle bank se restructure ki baat karo.</p>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const inr=n=>'₹'+Math.max(0,Math.round(n)).toLocaleString('en-IN');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>Math.max(0,+v||0);
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const F=['score','age','def','settled','closed','small','zero','late','dpd','enq'];
+
+const SRC={
+ rbi15:['15 din reporting','RBI ne lenders ke liye har 15 din bureau update zaroori kiya (1 Jan 2025 se).','RBI / The Statesman','https://thestatesman.com/business/rbis-new-15-day-rule-to-help-quicker-improvement-in-credit-scores-1503383871.html'],
+ rbi100:['₹100 roz compensation','Report ki complaint 30 din mein hal na ho toh ₹100 har din.','RBI · cibil.com','https://www.cibil.com/framework-for-compensation'],
+ cibil:['Settled → Closed','Bacha amount bharo, NOC lo, CIBIL par dispute daalo; unke example mein 30 din mein status badla.','cibil.com','https://www.cibil.com/blog/impact-of-settled-status-on-cibil-score'],
+ airtel:['Settled → Closed ka fayda','Blog ka andaza: 50–75 points wapas aa sakte hain.','Airtel blog','https://www.airtel.in/blog/free-credit-report/loan-settlement-score-did-not-improve/'],
+ setP:['Settled ka nuksaan','Settled se score 75–100 points gir sakta hai; 7 saal tak report mein.','Bajaj Finserv Markets','https://www.bajajfinservmarkets.in/cibil-score/credit-card-settlement-affect-credit-score'],
+ due:['Overdue bharne ke baad','Cleared status CIBIL par aane mein aam taur par 30–45 din.','Bajaj Finserv','https://www.bajajfinserv.in/cibil-impact-due-to-overdue-blocked-account'],
+ rec:['Default ke baad recovery','6–12 mahine achhi aadat se score badhta hai; default/settlement mein 12–24 mahine.','Bajaj Finserv Markets','https://www.bajajfinservmarkets.in/discover/how-many-days-to-increase-cibil-score'],
+ sec:['Secured card se rebuild','Default ke baad secured credit card score dobara banane ka achha tareeka.','Bajaj Finserv','https://www.bajajfinserv.in/hindi/rebuild-credit-score-after-loan-defaults'],
+ closed:['Closed ≠ mitaya hua','Closed account aur uski history report mein rehti hai.','CreditMantri','https://www.creditmantri.com/article-how-to-change-a-settled-account-to-closed-in-cibil-report/'],
+ exp:['Card use, app loans, enquiries','Koi official number nahi mila; points bank audit ke experience par andaza.','Bank audit experience','']
+};
+
+// 10 parameters. st/fu = months when effect starts/is full (part 3)
+const P=[
+ {id:'cu',t:'Card ka use 30% se neeche',s:['rbi15','exp'],st:1,fu:1,on:n=>n.cards.length>0},
+ {id:'cd',t:'Default loans ka overdue bharo',s:['due','rec'],st:1,fu:6,on:n=>n.def>0},
+ {id:'cst',t:'Settled ko Closed karwao',s:['cibil','airtel'],st:1,fu:2,on:n=>n.settled>0},
+ {id:'ct',t:'Har EMI time par (autopay)',s:['rec'],st:6,fu:12,on:n=>n.late>0||n.dpd>0},
+ {id:'ce',t:'Report ki galti ka dispute',s:['rbi100'],st:1,fu:1,on:n=>n.err},
+ {id:'cs',t:'Chhote app loans band karo',s:['exp'],st:1,fu:2,on:n=>n.small>0},
+ {id:'cq',t:'6 mahine naya loan/card apply nahi',s:['exp'],st:3,fu:6,on:n=>n.enq>0},
+ {id:'sc',t:'FD wala secured card, time par bharo',s:['sec'],st:3,fu:12,on:n=>n.def>0||n.settled>0||n.age===0},
+ {id:'cz',t:'₹0 balance wale accounts close karwao',s:['closed'],st:1,fu:2,on:n=>n.zero>0},
+ {id:'ko',t:'Purane cards band mat karo',s:['exp'],st:0,fu:0,on:n=>n.cards.length>0}
+];
+
+const SAMPLES=[
+ {cards:[{n:'',l:'',b:''}],score:'',age:'1',def:0,settled:0,closed:0,small:0,zero:0,late:0,dpd:'0',enq:0,err:false},
+ {cards:[{n:'HDFC',l:80000,b:79948},{n:'RBL',l:30000,b:26045},{n:'Axis',l:40000,b:34032},{n:'SBI',l:36000,b:1700}],score:758,age:'1',def:0,settled:0,closed:0,small:4,zero:2,late:0,dpd:'0',enq:0,err:true},
+ {cards:[{n:'',l:'',b:''}],score:580,age:'3',def:2,settled:1,closed:1,small:0,zero:0,late:6,dpd:'3',enq:2,err:false},
+ {cards:[{n:'Card A',l:50000,b:41000},{n:'Card B',l:25000,b:19500}],score:600,age:'2',def:1,settled:1,closed:1,small:3,zero:1,late:4,dpd:'2',enq:4,err:true}
+];
+let S,N,M0,BASE,GIVEN;
+
+// ---- gauge ----
+const pt=(v,r)=>{const a=Math.PI*(1-(v-300)/600);return [150+r*Math.cos(a),155-r*Math.sin(a)]};
+const arc=(a,b,r)=>{const p=pt(a,r),q=pt(b,r);return `M${p[0].toFixed(1)} ${p[1].toFixed(1)} A${r} ${r} 0 0 1 ${q[0].toFixed(1)} ${q[1].toFixed(1)}`};
+$('arcs').innerHTML=[[300,550,'var(--pk)'],[550,650,'var(--amb)'],[650,750,'#7fd3a8'],[750,900,'var(--g)']].map(([a,b,c])=>`<path d="${arc(a+1,b-1,122)}" fill="none" stroke="${c}" stroke-width="26"/>`).join('');
+const rot=v=>`rotate(${(-90+180*(Math.min(900,Math.max(300,v))-300)/600).toFixed(1)}deg)`;
+
+// ---- model ----
+function model(x){
+ const L=x.cards.reduce((a,c)=>a+c.l,0),B=x.cards.reduce((a,c)=>a+c.b,0),u=L?B/L*100:0;
+ let pay=100-Math.min(40,x.late*8)-[0,15,30,45][x.dpd]-x.settled*20-Math.min(2,x.def)*25;pay=Math.max(5,Math.min(100,pay));
+ const use=!x.cards.length?70:u<=10?100:u<=30?85:u<=50?60:u<=75?35:15;
+ const mix=Math.max(5,Math.min(100,[30,55,75,90][x.age]-Math.min(30,x.small*6)+Math.min(10,x.closed*5)));
+ const enqH=x.enq===0?100:x.enq<=2?80:x.enq<=4?55:30;
+ const no=x.def>0||x.settled>0||x.dpd>=2||u>50||x.small>=4;
+ const mid=!no&&(u>30||x.small>0||x.enq>=3||x.late>0||x.dpd===1||x.zero>0||x.err);
+ return {L,B,u,no,mid,facs:[['Payment history',pay,'~30%'],['Card ka use',use,'~25%'],['Credit mix aur umar',mix,'~25%'],['Enquiries',enqH,'~20%']]};
+}
+const uPts=(u,has)=>!has?0:u<=10?0:u<=30?-8:u<=50?-25:u<=75?-45:-60;
+const col=v=>v>=75?'var(--g)':v>=50?'var(--amb)':'var(--pk)';
+function pts(id){
+ const k=Math.min,n=N;
+ switch(id){
+  case 'cu':{const d=uPts(S.t,n.cards.length)-uPts(M0.u,n.cards.length);return d>=0?[Math.round(d*.6),Math.round(d*1.15)]:[Math.round(d*1.15),Math.round(d*.6)];}
+  case 'cd':return [5*k(n.def,2),20*k(n.def,2)];
+  case 'cst':return [30*k(n.settled,2),75*k(n.settled,2)];
+  case 'ct':return n.def||n.settled||n.dpd>=2?[20,60]:[10,30];
+  case 'ce':return [0,10];
+  case 'cs':return [-5,5];
+  case 'cq':return n.enq>=3?[5,20]:[0,8];
+  case 'sc':return [5,20];
+  default:return [0,0];
+ }
+}
+const frac=(p,m)=>m<p.st?0:p.fu<=p.st?1:Math.min(1,(m-p.st+1)/(p.fu-p.st+1));
+
+// result given f(id)->0..1
+function result(fn,M){
+ const f={};P.forEach(p=>f[p.id]=p.on(N)?fn(p):0);
+ const any=id=>f[id]>0,full=id=>f[id]>=1;
+ const x={...N,
+  cards:any('cu')?N.cards.map(c=>({...c,b:Math.min(c.b,c.l*S.t/100)})):N.cards,
+  def:any('cd')?0:N.def,closed:N.closed+(any('cd')?N.def:0)+(full('cst')?N.settled:0),
+  settled:full('cst')?0:N.settled,late:full('ct')?0:N.late,dpd:full('ct')?0:N.dpd,
+  small:full('cs')?0:N.small,zero:full('cz')?0:N.zero,enq:full('cq')?0:N.enq,err:full('ce')?false:N.err};
+ const m=model(x);let lo=0,hi=0;
+ P.forEach(p=>{if(f[p.id]){const q=pts(p.id);lo+=q[0]*f[p.id];hi+=q[1]*f[p.id]}});
+ const cl=v=>Math.max(300,Math.min(900,Math.round(v)));
+ const cap=(N.def||N.settled)?Math.max(BASE,780):900;
+ const b=Math.min(cl(BASE+hi),cap),a=Math.min(cl(BASE+lo),b);
+ let v=m.no?['no','Loan: abhi nahi']:m.mid?['','Loan: lagbhag']:['ok','Loan: ready ✓'];
+ if(!m.no&&(N.def||N.settled)&&(M===undefined||M<24))v=['','Loan: lagbhag (12–24 mahine)'];
+ return {a,b,mid:Math.round((a+b)/2),m,v,txt:a===b?String(a):a+'–'+b};
+}
+
+// ---- render ----
+function drawCards(){
+ $('cards').innerHTML='<div class="crow hd"><span>Card</span><span>Limit ₹</span><span>Balance ₹</span><span></span></div>'+
+ S.cards.map((c,i)=>`<div class="crow"><input aria-label="Card ${i+1} naam" data-i="${i}" data-k="n" value="${esc(c.n)}" placeholder="Bank"><input aria-label="Card ${i+1} limit" data-i="${i}" data-k="l" type="number" min="0" inputmode="numeric" value="${esc(c.l)}"><input aria-label="Card ${i+1} balance" data-i="${i}" data-k="b" type="number" min="0" inputmode="numeric" value="${esc(c.b)}"><button type="button" data-del="${i}" aria-label="Card ${i+1} hatao">✕</button></div>`).join('');
+}
+const link=k=>{const [,,c,u]=SRC[k];return u?`<a href="${u}" target="_blank" rel="noopener">${c}</a>`:c};
+$('srcs').innerHTML=Object.values(SRC).map(([a,b,c,u])=>`<tr><td><b>${a}</b></td><td>${b}</td><td>${u?`<a href="${u}" target="_blank" rel="noopener">${c}</a>`:c}</td></tr>`).join('');
+
+function buildList(){
+ $('list').innerHTML=P.map((p,i)=>{const on=p.on(N);return `<label class="it ${on?'':'na'}" id="it_${p.id}"><input type="checkbox" data-p="${p.id}" ${on?'':'disabled'}><span class="t">${i+1}. ${p.t}</span><span class="p" id="pp_${p.id}"></span><span class="d">${on?(p.fu?`Asar: ${p.st===p.fu?p.st+' mahine':p.st+'–'+p.fu+' mahine'}`:'Score girne se bachata hai')+' · '+p.s.map(link).join(', '):'Tumhare case mein zaroori nahi'}</span>${p.id==='cu'&&on?`<span class="x">Kitna: <b id="tv"></b><input id="t" type="range" min="0" max="100" step="1" aria-label="Card ka use target"></span>`:''}</label>`}).join('');
+}
+
+function show1(){
+ const r=result(()=>0);
+ $('sc0').textContent=BASE;$('v0').className='vd '+r.v[0];$('v0').textContent=r.v[1].replace(' (12–24 mahine)','');
+ const w=M0.facs.slice().sort((a,b)=>a[1]-b[1])[0];
+ $('sum0').textContent=(GIVEN?'':'Score maana gaya 650. ')+`Sabse kamzor: ${w[0]} (${w[1]}/100)`;
+ $('fac0').innerHTML=M0.facs.map(([t,v,wt])=>`<div class="fr"><div class="t"><span>${t}</span><span>weight ${wt} · ${v}/100</span></div><div class="bar"><i style="width:${v}%;background:${col(v)}"></i></div></div>`).join('');
+}
+function show2(){
+ const r=result(p=>S.on[p.id]?1:0);
+ $('ghost').style.transform=rot(BASE);$('needle').style.transform=rot(r.mid);
+ count($('sc1'),r.mid,RM?0:500);
+ $('dl1').textContent=(r.a===r.b?'':`Andaza ${r.txt} · `)+`aaj ${BASE}`;
+ $('v1').className='vd '+r.v[0];$('v1').textContent=r.v[1];
+ P.forEach(p=>{const el=$('it_'+p.id);if(!el)return;const on=p.on(N)&&S.on[p.id];el.classList.toggle('on',on);el.querySelector('input').checked=on;
+  const q=pts(p.id);$('pp_'+p.id).textContent=!p.on(N)?'':q[0]===q[1]?(q[0]?(q[0]>0?'+':'')+q[0]:'✓'):`${q[0]>0?'+':''}${q[0]} se +${q[1]}`;});
+ if($('t')){$('t').value=S.t;$('tv').textContent=`${S.t}% (abhi ${Math.round(M0.u)}%) · ${inr(M0.B-Math.min(M0.B,M0.L*S.t/100))} bharna`;}
+}
+
+// part 3: all relevant params, month by month
+let series=[];
+function build3(){
+ series=[];for(let m=0;m<=24;m++)series.push(result(p=>frac(p,m),m));
+ const act=P.filter(p=>p.on(N)&&p.fu>0);
+ const groups={};act.forEach(p=>(groups[p.fu]=groups[p.fu]||[]).push(p.t));
+ const ms=Object.keys(groups).map(Number).sort((a,b)=>a-b);
+ if((N.def||N.settled)&&!ms.includes(24))ms.push(24),groups[24]=['Saaf record jaari; bank ab naya record dekhta hai'];
+ S.ms=ms;
+ $('tl').innerHTML=ms.length?ms.map(m=>`<div id="tl_${m}"><b>Mahina ${m}</b><span>✓ ${groups[m].join(' · ')} → score ~${series[m].txt}, ${series[m].v[1].toLowerCase()}</span></div>`).join(''):'<div><b>—</b><span>Report saaf hai. Bas ise aise hi rakho.</span></div>';
+ const e=series[24],s0=series[0];
+ $('fin').innerHTML=`<h3>24 mahine baad, sab kuch karne par</h3><div class="r">${BASE} → ${e.txt}</div><div>${s0.v[1]} → <b>${e.v[1]}</b>${M0.L&&N.cards.length?` · Cards par ${inr(M0.B-Math.min(M0.B,M0.L*S.t/100))} bharna`:''}</div><div style="font-size:13px;opacity:.8;margin-top:4px">Andaza hai, guarantee nahi. Har number ka source neeche.</div>`;
+ show3(S.m||0);
+}
+function show3(M){
+ const r=series[M];
+ $('m3').textContent=M===0?'AAJ':M+' MAHINE BAAD';
+ count($('sc3'),r.mid,RM?0:350);
+ $('v3').className='vd '+r.v[0];$('v3').textContent=r.v[1];
+ (S.ms||[]).forEach(m=>{const el=$('tl_'+m);if(el)el.className=m<=M?'on':''});
+ // chart
+ const W=320,H=160,L=36,R=10,T=14,Bm=22;
+ const lo=Math.min(...series.map(s=>s.a))-20,hi=Math.max(...series.map(s=>s.b))+20;
+ const X=m=>L+(W-L-R)*m/24,Y=v=>T+(H-T-Bm)*(1-(v-lo)/Math.max(1,hi-lo));
+ const band=s=>s.map((p,i)=>`${X(i).toFixed(1)},${Y(p.b).toFixed(1)}`).join(' ')+' '+s.map((p,i)=>[i,p]).reverse().map(([i,p])=>`${X(i).toFixed(1)},${Y(p.a).toFixed(1)}`).join(' ');
+ const ln=s=>s.map((p,i)=>`${X(i).toFixed(1)},${Y(p.mid).toFixed(1)}`).join(' ');
+ const past=series.slice(0,M+1);
+ $('chart').innerHTML=[lo+20,Math.round((lo+hi)/2),hi-20].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-opacity=".15"/><text x="${L-5}" y="${Y(v)+4}" font-size="10" text-anchor="end" fill="var(--mut)">${Math.round(v)}</text>`).join('')+
+  [0,6,12,18,24].map(m=>`<text x="${X(m)}" y="${H-6}" font-size="10" text-anchor="middle" fill="var(--mut)">${m===0?'aaj':m+' m'}</text>`).join('')+
+  `<polyline points="${ln(series)}" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="4 4"/>`+
+  `<polygon points="${band(past)}" fill="var(--g)" opacity=".25"/><polyline points="${ln(past)}" fill="none" stroke="var(--g)" stroke-width="3.5" stroke-linejoin="round"/>`+
+  `<circle cx="${X(M)}" cy="${Y(r.mid)}" r="6" fill="var(--ink)"/>`;
+}
+
+let anim={};
+function count(el,to,D){cancelAnimationFrame(anim[el.id]);const from=+el.dataset.v||to,t0=performance.now();
+ const step=t=>{const k=D?Math.min(1,(t-t0)/D):1;el.textContent=Math.round(from+(to-from)*(1-(1-k)**3));if(k<1)anim[el.id]=requestAnimationFrame(step)};el.dataset.v=to;anim[el.id]=requestAnimationFrame(step);}
+
+function recalc(){
+ F.forEach(k=>S[k]=$(k).value);S.err=$('err').checked;
+ N={cards:S.cards.map(c=>({n:c.n||'Card',l:num(c.l),b:num(c.b)})).filter(c=>c.l>0||c.b>0),def:num(S.def),settled:num(S.settled),closed:num(S.closed),small:num(S.small),zero:num(S.zero),late:num(S.late),dpd:+S.dpd,enq:num(S.enq),age:+S.age,err:!!S.err};
+ GIVEN=+S.score>=300&&+S.score<=900;BASE=GIVEN?+S.score:650;M0=model(N);
+ if(S.t==null)S.t=Math.min(30,Math.round(M0.u));
+ S.on=S.on||{};
+ buildList();show1();show2();build3();
+}
+const NOTES={3:'Sample (banaya hua): score 600 · 2 card 81% use · 1 default · 1 settled · 4 mahine late (31–90 din) · 3 app loans · 4 enquiries · report mein galti. Saare 10 items laagu.',2:'Sample (banaya hua): score 580 · 5 saal history · 2 default · 1 settled · 1 closed.',1:'Asli 2023 report ke numbers, bina naam ya account number ke.',0:'Apni report ke numbers neeche bharo.'};
+function load(d,all,k){$('smpnote').textContent=NOTES[k]??'';stop();S=JSON.parse(JSON.stringify(d));S.t=null;S.on={};S.m=0;drawCards();F.forEach(k=>$(k).value=S[k]??'');$('err').checked=!!S.err;recalc();if(all)tickAll();}
+function tickAll(){P.forEach(p=>S.on[p.id]=p.on(N));show2();}
+
+$('samples').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$('samples').children].forEach(x=>x.classList.toggle('sel',x===b));const s=+b.dataset.s;load(SAMPLES[s],false,s);if(s===0){$('det').open=true;$('score').focus();}});
+$('cards').addEventListener('input',e=>{const t=e.target;if(t.dataset.k){S.cards[+t.dataset.i][t.dataset.k]=t.value;S.t=null;recalc();}});
+$('cards').addEventListener('click',e=>{const d=e.target.dataset.del;if(d!==undefined){S.cards.splice(+d,1);if(!S.cards.length)S.cards.push({n:'',l:'',b:''});drawCards();S.t=null;recalc();}});
+$('add').addEventListener('click',()=>{S.cards.push({n:'',l:'',b:''});drawCards();});
+F.forEach(k=>$(k).addEventListener('input',()=>recalc()));
+$('err').addEventListener('change',()=>recalc());
+$('list').addEventListener('change',e=>{const id=e.target.dataset.p;if(id){S.on[id]=e.target.checked;show2();}});
+$('list').addEventListener('input',e=>{if(e.target.id==='t'){S.t=+e.target.value;S.on.cu=true;show2();build3();}});
+$('all').addEventListener('click',tickAll);
+$('none').addEventListener('click',()=>{S.on={};show2();});
+
+let timer=null;
+function stop(){if(timer){clearInterval(timer);timer=null}$('play').textContent='▶ 24 mahine chalao';}
+$('play').addEventListener('click',()=>{
+ if(timer){stop();return;}
+ S.m=0;show3(0);$('play').textContent='⏸ Roko';
+ timer=setInterval(()=>{if(S.m>=24){stop();const f=$('fin');f.classList.remove('pop');void f.offsetWidth;f.classList.add('pop');return;}S.m++;show3(S.m);},RM?120:420);
+});
+
+const h=window.claude?.hot;
+h?.snapshot?.(()=>S);
+const start=d=>{if(d&&d.cards){const on=d.on||{},t=d.t;S=d;drawCards();F.forEach(k=>$(k).value=S[k]??'');$('err').checked=!!S.err;S.on=on;S.t=t;S.m=0;recalc();}else load(SAMPLES[3],false,3);};
+h?.ready?h.ready(start):start(h?.data);
+}
+</script>
+</body>
+</html>
